@@ -2,12 +2,15 @@
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
+using test_game.Graphics;
+
 namespace test_game;
 
 public class Game1 : Game
 {
-    private GraphicsDeviceManager _graphics;
-    private SpriteBatch _spriteBatch;
+    private readonly GraphicsDeviceManager _graphics;
+    protected Sprites Sprites { get; private set; } 
+    protected Screen Screen { get; private set; }
 
     public Game1()
     {
@@ -18,16 +21,16 @@ public class Game1 : Game
 
     protected override void Initialize()
     {
-        // TODO: Add your initialization logic here
-
         base.Initialize();
+
+        Sprites = new Sprites(GraphicsDevice);
+        Screen = new Screen(GraphicsDevice, 1280, 720);
     }
 
+    Texture2D testTx;
     protected override void LoadContent()
     {
-        _spriteBatch = new SpriteBatch(GraphicsDevice);
-
-        // TODO: use this.Content to load your game content here
+        testTx = Content.Load<Texture2D>("assets/player/player-spritemap-v9");
     }
 
     protected override void Update(GameTime gameTime)
@@ -42,10 +45,17 @@ public class Game1 : Game
 
     protected override void Draw(GameTime gameTime)
     {
+        Screen.Set();
+        
         GraphicsDevice.Clear(Color.CornflowerBlue);
+        
+        Sprites.Begin();
+        Sprites.Draw(testTx, new Vector2(200, 400), Color.White);
+        Sprites.End();
 
-        // TODO: Add your drawing code here
+        Screen.Unset();
 
+        Screen.Present(Sprites);
         base.Draw(gameTime);
     }
 }

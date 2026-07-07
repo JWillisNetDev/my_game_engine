@@ -33,6 +33,8 @@ public sealed class Sprites : IDisposable
             throw new InvalidOperationException("The SpriteBatch has already been started and must be ended before starting again.");
         }
 
+        UpdateEffectMatrices();
+
         _spriteBatch.Begin(
             SpriteSortMode.BackToFront,
             BlendState.AlphaBlend,
@@ -50,9 +52,16 @@ public sealed class Sprites : IDisposable
         _started = false;
     }
 
-    public void Draw(Texture2D tx, Vector2 pos, float rot, Vector2 origin, Color color)
+    public void Draw(Texture2D tx, Vector2 pos, Color color)
     {
         ThrowIfNotStarted();
+        _spriteBatch.Draw(tx, pos, color);
+    }
+
+    public void Draw(Texture2D tx, Rectangle dest, Rectangle? src, Color color)
+    {
+        ThrowIfNotStarted();
+        _spriteBatch.Draw(tx, dest, src, color);
     }
 
     private void ThrowIfNotStarted()
@@ -61,6 +70,12 @@ public sealed class Sprites : IDisposable
         {
             throw new InvalidOperationException("The SpriteBatch has not yet been started but tried to end. The SpriteBatch must be started before ending or drawing.");
         }
+    }
+
+    private void UpdateEffectMatrices()
+    {
+        var vp = _graphics.Viewport;
+        _effect.Projection = Matrix.CreateOrthographicOffCenter(0f, vp.Width, 0f, vp.Height, 0f, 1f);
     }
 
     public void Dispose()

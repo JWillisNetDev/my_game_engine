@@ -52,7 +52,7 @@ public sealed class Screen
         Rectangle destRect = CalculateDestinationRectangle();
 
         sprites.Begin();
-        // sprites.Draw(_target, destRect, Color.White);
+        sprites.Draw(_target, destRect, null, Color.White);
         sprites.End();
     }
 
