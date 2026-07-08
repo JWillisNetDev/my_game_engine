@@ -6,7 +6,7 @@ public sealed class Sprites : IDisposable
 {
     private readonly GraphicsDevice _graphics;
     private SpriteBatch _spriteBatch;
-    private readonly BasicEffect _effect;
+    private BasicEffect _effect;
     private bool _started;
     private bool _disposed;
 
@@ -33,15 +33,7 @@ public sealed class Sprites : IDisposable
             throw new InvalidOperationException("The SpriteBatch has already been started and must be ended before starting again.");
         }
 
-        if (camera is null)
-        {
-            UpdateEffectMatrices();
-        }
-        else
-        {
-            _effect.View = camera.View();
-            _effect.Projection = camera.Projection();
-        }
+        RenderUtil.UpdateEffectMatrices(_effect, camera);
 
         _spriteBatch.Begin(
             SpriteSortMode.BackToFront,
@@ -58,6 +50,18 @@ public sealed class Sprites : IDisposable
         ThrowIfNotStarted();
         _spriteBatch.End();
         _started = false;
+    }
+
+    public void Draw(Sprite sprite)
+    {
+        Draw(
+            sprite.Texture,
+            sprite.Position,
+            sprite.GetSourceRectangle(),
+            sprite.Color,
+            sprite.Rotation,
+            sprite.Origin,
+            sprite.Scale);
     }
 
     public void Draw(
@@ -79,7 +83,7 @@ public sealed class Sprites : IDisposable
         Color color,
         float rotation,
         Vector2 origin,
-        float scale)
+        Vector2 scale)
     {
         ThrowIfNotStarted();
         _spriteBatch.Draw(texture, position, srcRect, color, rotation, origin, scale, SpriteEffects.FlipVertically, 0f);
@@ -88,12 +92,30 @@ public sealed class Sprites : IDisposable
     public void Draw(Texture2D texture, Rectangle destinationRect, Rectangle? srcRect, Color color)
     {
         ThrowIfNotStarted();
-        Draw(texture, destinationRect, srcRect, Color.White);
+        _spriteBatch.Draw(
+            texture: texture,
+            destinationRectangle: destinationRect,
+            sourceRectangle: srcRect,
+            color: color,
+            rotation: 0f,
+            origin: Vector2.Zero,
+            effects: SpriteEffects.FlipVertically,
+            layerDepth: 0f);
     }
 
     public void Draw(Texture2D texture, Vector2 position, Color color)
     {
-        Draw(texture, position, null, color, 0f, Vector2.Zero, 1f);
+        ThrowIfNotStarted();
+        _spriteBatch.Draw(
+            texture,
+            position,
+            sourceRectangle: null,
+            color,
+            rotation: 0f,
+            origin: Vector2.Zero,
+            scale: Vector2.One,
+            effects: SpriteEffects.FlipVertically,
+            layerDepth: 0f);
     }
 
     private void ThrowIfNotStarted()
@@ -102,13 +124,6 @@ public sealed class Sprites : IDisposable
         {
             throw new InvalidOperationException("The SpriteBatch has not yet been started but tried to end. The SpriteBatch must be started before ending or drawing.");
         }
-    }
-
-    private void UpdateEffectMatrices()
-    {
-        var vp = _graphics.Viewport;
-        _effect.View = Matrix.Identity;
-        _effect.Projection = Matrix.CreateOrthographicOffCenter(0f, vp.Width, vp.Height, 0f, 0f, 1f);
     }
 
     public void Dispose()
@@ -120,6 +135,9 @@ public sealed class Sprites : IDisposable
 
         _spriteBatch?.Dispose();
         _spriteBatch = null;
+        _effect?.Dispose();
+        _effect = null;
+
         _disposed = true;
     }
 }

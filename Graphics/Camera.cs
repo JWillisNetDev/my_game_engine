@@ -20,12 +20,12 @@ public class Camera
         Z = BaseZ = CalculateBaseZ();
     }
 
-    public Matrix View()
+    public Matrix GetView()
     {
         return Matrix.CreateLookAt(new Vector3(Position, Z), new Vector3(Position, 0f), Vector3.Up);
     }
 
-    public Matrix Projection()
+    public Matrix GetProjection()
     {
         return Matrix.CreatePerspectiveFieldOfView(FieldOfView, _screen.AspectRatio, MinZ, MaxZ);
     }

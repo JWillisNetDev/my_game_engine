@@ -29,10 +29,11 @@ public class Game1 : Game
         MainCamera = new Camera(Screen);
     }
 
-    Texture2D testTx;
+    Sprite s;
     protected override void LoadContent()
     {
-        testTx = Content.Load<Texture2D>("assets/player/player-spritemap-v9");
+        var tx = Content.Load<Texture2D>("assets/player/player-spritemap-v9");
+        s = new Sprite(tx);
     }
 
     protected override void Update(GameTime gameTime)
@@ -52,7 +53,7 @@ public class Game1 : Game
         GraphicsDevice.Clear(Color.CornflowerBlue);
         
         Sprites.Begin(camera: MainCamera);
-        Sprites.Draw(testTx, Vector2.Zero, Color.White);
+        Sprites.Draw(s);
         Sprites.End();
 
         Screen.Unset();

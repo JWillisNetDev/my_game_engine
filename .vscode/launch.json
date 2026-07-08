@@ -8,7 +8,7 @@
         "name": "C#: test_game Debug",
         "type": "dotnet",
         "request": "launch",
-        "projectPath": "${workspaceFolder}/test_game.csproj"
+        "projectPath": "${workspaceFolder}/test-game.csproj"
       }
     ],
   }
