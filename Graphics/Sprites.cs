@@ -33,7 +33,15 @@ public sealed class Sprites : IDisposable
             throw new InvalidOperationException("The SpriteBatch has already been started and must be ended before starting again.");
         }
 
-        UpdateEffectMatrices();
+        if (camera is null)
+        {
+            UpdateEffectMatrices();
+        }
+        else
+        {
+            _effect.View = camera.View();
+            _effect.Projection = camera.Projection();
+        }
 
         _spriteBatch.Begin(
             SpriteSortMode.BackToFront,
@@ -52,16 +60,40 @@ public sealed class Sprites : IDisposable
         _started = false;
     }
 
-    public void Draw(Texture2D tx, Vector2 pos, Color color)
+    public void Draw(
+        Texture2D texture,
+        Rectangle destinationRect,
+        Rectangle? srcRect,
+        Color color,
+        float rotation,
+        Vector2 origin)
     {
         ThrowIfNotStarted();
-        _spriteBatch.Draw(tx, pos, color);
+        _spriteBatch.Draw(texture, destinationRect, srcRect, color, rotation, origin, SpriteEffects.FlipVertically, 0f);
     }
 
-    public void Draw(Texture2D tx, Rectangle dest, Rectangle? src, Color color)
+    public void Draw(
+        Texture2D texture,
+        Vector2 position,
+        Rectangle? srcRect,
+        Color color,
+        float rotation,
+        Vector2 origin,
+        float scale)
     {
         ThrowIfNotStarted();
-        _spriteBatch.Draw(tx, dest, src, color);
+        _spriteBatch.Draw(texture, position, srcRect, color, rotation, origin, scale, SpriteEffects.FlipVertically, 0f);
+    }
+
+    public void Draw(Texture2D texture, Rectangle destinationRect, Rectangle? srcRect, Color color)
+    {
+        ThrowIfNotStarted();
+        Draw(texture, destinationRect, srcRect, Color.White);
+    }
+
+    public void Draw(Texture2D texture, Vector2 position, Color color)
+    {
+        Draw(texture, position, null, color, 0f, Vector2.Zero, 1f);
     }
 
     private void ThrowIfNotStarted()
@@ -75,7 +107,8 @@ public sealed class Sprites : IDisposable
     private void UpdateEffectMatrices()
     {
         var vp = _graphics.Viewport;
-        _effect.Projection = Matrix.CreateOrthographicOffCenter(0f, vp.Width, 0f, vp.Height, 0f, 1f);
+        _effect.View = Matrix.Identity;
+        _effect.Projection = Matrix.CreateOrthographicOffCenter(0f, vp.Width, vp.Height, 0f, 0f, 1f);
     }
 
     public void Dispose()

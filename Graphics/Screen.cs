@@ -4,9 +4,9 @@ namespace test_game.Graphics;
 
 public sealed class Screen
 {
-    public int BackbufferWidth { get; }
-    public int BackbufferHeight { get; }
-    private readonly float _targetAspect;
+    public int Width { get; }
+    public int Height { get; }
+    public float AspectRatio { get; }
     private readonly GraphicsDevice _graphics;
     private readonly RenderTarget2D _target;
     private bool _isSet;
@@ -15,10 +15,10 @@ public sealed class Screen
     {
         _graphics = graphics ?? throw new ArgumentNullException(nameof(graphics));
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(width, 0);
-        BackbufferWidth = width;
+        Width = width;
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(height, 0);
-        BackbufferHeight = height;
-        _targetAspect = (float)width / height;
+        Height = height;
+        AspectRatio = (float)width / height;
         _target = new RenderTarget2D(graphics, width, height);
     }
 
@@ -63,17 +63,17 @@ public sealed class Screen
 
         int x = 0, y = 0, w = backbufferBounds.Width, h = backbufferBounds.Height;
 
-        if (backbufferAspect > _targetAspect)
+        if (backbufferAspect > AspectRatio)
         {
             // The window is WIDER than the target -> pillarbox
-            w = (int)(h * _targetAspect);
+            w = (int)(h * AspectRatio);
             x = (backbufferBounds.Width - w) / 2;
 
         }
-        else if (backbufferAspect < _targetAspect)
+        else if (backbufferAspect < AspectRatio)
         {
             // The window is TALLER than the target -> letterbox
-            h = (int)(w / _targetAspect);
+            h = (int)(w / AspectRatio);
             y = (backbufferBounds.Height - h) / 2;
         }
 

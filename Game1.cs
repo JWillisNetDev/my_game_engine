@@ -11,6 +11,7 @@ public class Game1 : Game
     private readonly GraphicsDeviceManager _graphics;
     protected Sprites Sprites { get; private set; } 
     protected Screen Screen { get; private set; }
+    protected Camera MainCamera { get; private set; }
 
     public Game1()
     {
@@ -25,6 +26,7 @@ public class Game1 : Game
 
         Sprites = new Sprites(GraphicsDevice);
         Screen = new Screen(GraphicsDevice, 1280, 720);
+        MainCamera = new Camera(Screen);
     }
 
     Texture2D testTx;
@@ -49,8 +51,8 @@ public class Game1 : Game
         
         GraphicsDevice.Clear(Color.CornflowerBlue);
         
-        Sprites.Begin();
-        Sprites.Draw(testTx, new Vector2(200, 400), Color.White);
+        Sprites.Begin(camera: MainCamera);
+        Sprites.Draw(testTx, Vector2.Zero, Color.White);
         Sprites.End();
 
         Screen.Unset();
