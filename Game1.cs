@@ -1,8 +1,11 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System.Diagnostics;
+
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
 using test_game.Graphics;
+using test_game.Input;
 
 namespace test_game;
 
@@ -41,7 +44,14 @@ public class Game1 : Game
         if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
             Exit();
 
-        // TODO: Add your update logic here
+        MyKeyboard.Instance.Update(gameTime);
+        MyMouse.Instance.Update(gameTime);
+
+        if (MyMouse.Instance.IsButtonPressed(MyMouse.MouseButton.Left))
+        {
+            Debug.WriteLine(
+                $"Clicked at - Screen: {MyMouse.Instance.GetScreenPosition(Screen)}; World: {MyMouse.Instance.GetWorldPosition(MainCamera, Screen)}");
+        }
 
         base.Update(gameTime);
     }

@@ -7,7 +7,10 @@ public sealed class Screen
     public int Width { get; }
     public int Height { get; }
     public float AspectRatio { get; }
+    internal Rectangle DestinationRectangle { get; private set; }
     private readonly GraphicsDevice _graphics;
+    public int BackbufferWidth => _graphics.Viewport.Width;
+    public int BackbufferHeight => _graphics.Viewport.Height;
     private readonly RenderTarget2D _target;
     private bool _isSet;
 
@@ -77,6 +80,7 @@ public sealed class Screen
             y = (backbufferBounds.Height - h) / 2;
         }
 
-        return new Rectangle(x, y, w, h);
+        DestinationRectangle = new Rectangle(x, y, w, h);
+        return DestinationRectangle;
     }
 }
