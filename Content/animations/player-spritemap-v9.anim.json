@@ -1,0 +1,19 @@
+{
+    "pivot": { "x": 0, "y": 0 },
+    "grid": {
+        "cellWidth": 46,
+        "cellHeight": 50
+    },
+    "clips": {
+        "idle": {
+            "frames": [0],
+            "fps": null,
+            "loop": false
+        },
+        "run": {
+            "frames": "22-27",
+            "fps": 15,
+            "loop": true
+        }
+    }
+}

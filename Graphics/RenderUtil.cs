@@ -1,5 +1,7 @@
 namespace test_game.Graphics;
 
+#nullable enable
+
 public static class RenderUtil
 {
     public static void UpdateEffectMatrices(BasicEffect effect, Camera? camera = null)

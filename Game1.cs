@@ -32,13 +32,15 @@ public class Game1 : Game
         MainCamera = new Camera(Screen);
     }
 
-    Sprite s;
+    SpriteAtlas s;
     protected override void LoadContent()
     {
         var tx = Content.Load<Texture2D>("assets/player/player-spritemap-v9");
-        s = new Sprite(tx);
+        s = new SpriteAtlas(tx, 46, 50);
     }
 
+    int lastTickSeconds = 0;
+    int atlasIndex = 0;
     protected override void Update(GameTime gameTime)
     {
         if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
@@ -51,6 +53,13 @@ public class Game1 : Game
         {
             Debug.WriteLine(
                 $"Clicked at - Screen: {MyMouse.Instance.GetScreenPosition(Screen)}; World: {MyMouse.Instance.GetWorldPosition(MainCamera, Screen)}");
+        }
+
+        if (gameTime.TotalGameTime.Seconds != lastTickSeconds)
+        {
+            Debug.WriteLine("One second elapsed!");
+            lastTickSeconds = gameTime.TotalGameTime.Seconds;
+            s.SetIndex(++atlasIndex % s.SliceCount);
         }
 
         base.Update(gameTime);
