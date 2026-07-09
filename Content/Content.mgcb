@@ -13,6 +13,9 @@
 
 #---------------------------------- Content ---------------------------------#
 
+#begin animations/player-spritemap-v9.anim.json
+/copy:animations/player-spritemap-v9.anim.json
+
 #begin assets/accessories/book01-spritemap-v9.png
 /importer:TextureImporter
 /processor:TextureProcessor

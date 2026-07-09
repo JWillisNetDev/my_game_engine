@@ -7,12 +7,12 @@
     "clips": {
         "idle": {
             "frames": [0],
-            "fps": null,
+            "fps": 0,
             "loop": false
         },
         "run": {
-            "frames": "22-27",
-            "fps": 15,
+            "frames": "24-31",
+            "fps": 5,
             "loop": true
         }
     }

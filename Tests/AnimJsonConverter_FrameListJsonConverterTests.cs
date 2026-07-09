@@ -4,7 +4,7 @@ namespace Tests;
 
 public class AnimJsonConverter_FrameListJsonConverterTests
 {
-    private AnimJsonConverter.FrameListJsonConverter CreateSystem() => new();
+    private AnimationLoader.FrameListJsonConverter CreateSystem() => new();
 
     [Fact]
     public void ConvertsJsonArrayToList()

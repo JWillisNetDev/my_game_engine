@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 
 namespace test_game.Graphics;
 
@@ -71,26 +70,4 @@ public class SpriteAtlas : Sprite
 
         Index = index;
     }
-}
-
-public class Animation
-{
-    public int[] Frames { get; set; } = [];
-    public int? FramesPerSecond { get; set; } = null;
-    public bool Loop { get; set; }
-
-    public Animation(int[] frames, int? fps, bool loop)
-    {
-        Frames = frames ?? throw new ArgumentNullException(nameof(frames));
-        FramesPerSecond = fps;
-        Loop = loop;
-    }
-}
-
-public class AnimationController
-{
-    private readonly SpriteAtlas _spriteAtlas; 
-    private readonly Dictionary<string, Animation> _animations = [];
-    public IReadOnlyDictionary<string, Animation> Animations => _animations;
-    
 }

@@ -1,13 +1,12 @@
 ﻿using System.Numerics;
-using System.Text.Json.Serialization;
 
 using test_game.Serialization;
 
 namespace Tests;
 
-public class AnimJsonConverter_Vector2JsonConverterTests
+public class AnimationLoader_Vector2JsonConverterTests
 {
-    private AnimJsonConverter.Vector2JsonConverter CreateSystem() => new();
+    private AnimationLoader.Vector2JsonConverter CreateSystem() => new();
 
     [Fact]
     public void ConvertsJsonToVector2()

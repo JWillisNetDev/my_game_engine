@@ -6,6 +6,7 @@ using Microsoft.Xna.Framework.Input;
 
 using test_game.Graphics;
 using test_game.Input;
+using test_game.World;
 
 namespace test_game;
 
@@ -16,6 +17,7 @@ public class Game1 : Game
     protected Screen Screen { get; private set; }
     protected Camera MainCamera { get; private set; }
 
+    PlayerCharacterEntity player = new();
     public Game1()
     {
         _graphics = new GraphicsDeviceManager(this);
@@ -32,35 +34,24 @@ public class Game1 : Game
         MainCamera = new Camera(Screen);
     }
 
-    SpriteAtlas s;
     protected override void LoadContent()
     {
-        var tx = Content.Load<Texture2D>("assets/player/player-spritemap-v9");
-        s = new SpriteAtlas(tx, 46, 50);
+        player.LoadContent(Content);
     }
 
-    int lastTickSeconds = 0;
-    int atlasIndex = 0;
     protected override void Update(GameTime gameTime)
     {
-        if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
+        MyKeyboard kb = MyKeyboard.Instance;
+        kb.Update(gameTime);
+        MyMouse mouse = MyMouse.Instance;
+        mouse.Update(gameTime);
+
+        if (kb.IsKeyPressed(Keys.Escape))
+        {
             Exit();
-
-        MyKeyboard.Instance.Update(gameTime);
-        MyMouse.Instance.Update(gameTime);
-
-        if (MyMouse.Instance.IsButtonPressed(MyMouse.MouseButton.Left))
-        {
-            Debug.WriteLine(
-                $"Clicked at - Screen: {MyMouse.Instance.GetScreenPosition(Screen)}; World: {MyMouse.Instance.GetWorldPosition(MainCamera, Screen)}");
         }
-
-        if (gameTime.TotalGameTime.Seconds != lastTickSeconds)
-        {
-            Debug.WriteLine("One second elapsed!");
-            lastTickSeconds = gameTime.TotalGameTime.Seconds;
-            s.SetIndex(++atlasIndex % s.SliceCount);
-        }
+        
+        player.Update(gameTime);
 
         base.Update(gameTime);
     }
@@ -72,7 +63,9 @@ public class Game1 : Game
         GraphicsDevice.Clear(Color.CornflowerBlue);
         
         Sprites.Begin(camera: MainCamera);
-        Sprites.Draw(s);
+
+        player.Draw(Sprites);
+        
         Sprites.End();
 
         Screen.Unset();
