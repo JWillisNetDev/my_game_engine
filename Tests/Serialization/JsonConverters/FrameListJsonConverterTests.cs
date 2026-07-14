@@ -1,10 +1,10 @@
-using test_game.Serialization;
+using test_game.Serialization.JsonConverters;
 
-namespace Tests;
+namespace Tests.Serialization.JsonConverters;
 
-public class AnimJsonConverter_FrameListJsonConverterTests
+public class FrameListJsonConverterTests
 {
-    private AnimationLoader.FrameListJsonConverter CreateSystem() => new();
+    private FrameListJsonConverter CreateSystem() => new();
 
     [Fact]
     public void ConvertsJsonArrayToList()

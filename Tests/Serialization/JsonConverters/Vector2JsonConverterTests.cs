@@ -1,12 +1,12 @@
-﻿using System.Numerics;
+﻿using Microsoft.Xna.Framework;
 
-using test_game.Serialization;
+using test_game.Serialization.JsonConverters;
 
-namespace Tests;
+namespace Tests.Serialization.JsonConverters;
 
-public class AnimationLoader_Vector2JsonConverterTests
+public class Vector2JsonConverterTests
 {
-    private AnimationLoader.Vector2JsonConverter CreateSystem() => new();
+    private Vector2JsonConverter CreateSystem() => new();
 
     [Fact]
     public void ConvertsJsonToVector2()
