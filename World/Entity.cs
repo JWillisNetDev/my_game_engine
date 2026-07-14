@@ -1,5 +1,9 @@
+using System;
+
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Input;
+
+using R3;
 
 using test_game.Graphics;
 using test_game.Input;
@@ -7,17 +11,21 @@ using test_game.Serialization;
 
 namespace test_game.World;
 
-public abstract class Entity
+public abstract class Entity : IDisposable
 {
     public AnimationController AnimationController { get; protected set; }
     public Vector2 Position { get; set; }
     public float Rotation { get; set; }
+    private bool _disposed;
+    protected DisposableBag Bag;
 
     public Entity()
     {
     }
 
     public abstract void LoadContent(ContentManager contentManager);
+
+    public abstract void Initialize(InputSystem input);
 
     public virtual void Update(GameTime gameTime)
     {
@@ -31,6 +39,27 @@ public abstract class Entity
             sprites.Draw(sprite);
         }
     }
+
+    public void Dispose()
+    {
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    protected virtual void Dispose(bool disposing)
+    {
+        if (_disposed)
+        {
+            return;
+        }
+
+        if (disposing)
+        {
+            Bag.Dispose();
+        }
+
+        _disposed = true;
+    }
 }
 
 public class PlayerCharacterEntity : Entity
@@ -41,18 +70,9 @@ public class PlayerCharacterEntity : Entity
         AnimationController = loader.Load("assets/player/player-spritemap-v9", "./Content/animations/player-spritemap-v9.anim.json");
     }
 
-    public override void Update(GameTime gameTime)
+    public override void Initialize(InputSystem input)
     {
-        base.Update(gameTime);
-
-        MyKeyboard kb = MyKeyboard.Instance;
-        if (kb.IsKeyPressed(Keys.Space))
-        {
-            AnimationController.Play("run");
-        }
-        if (kb.IsKeyPressed(Keys.Up))
-        {
-            AnimationController.Play("idle");
-        }
+        input.Keyboard.OnKeyPressed(Keys.Space).Subscribe(_ => AnimationController.Play("run")).AddTo(ref Bag);
+        input.Keyboard.OnKeyPressed(Keys.Up).Subscribe(_ => AnimationController.Play("idle")).AddTo(ref Bag);
     }
 }

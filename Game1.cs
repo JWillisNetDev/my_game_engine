@@ -1,4 +1,8 @@
-﻿using Microsoft.Xna.Framework.Input;
+﻿using System.Diagnostics;
+
+using Microsoft.Xna.Framework.Input;
+
+using R3;
 
 using test_game.Graphics;
 using test_game.Input;
@@ -12,13 +16,18 @@ public class Game1 : Game
     protected Sprites Sprites { get; private set; } 
     protected Screen Screen { get; private set; }
     protected Camera MainCamera { get; private set; }
+    protected InputSystem Input { get; private set; }
 
+    private DisposableBag _bag;
     PlayerCharacterEntity player = new();
     public Game1()
     {
         _graphics = new GraphicsDeviceManager(this);
         Content.RootDirectory = "Content";
         IsMouseVisible = true;
+        Window.AllowUserResizing = true;
+
+        Components.Add(new ObservableSystemComponent(this));
     }
 
     protected override void Initialize()
@@ -26,8 +35,18 @@ public class Game1 : Game
         base.Initialize();
 
         Sprites = new Sprites(GraphicsDevice);
-        Screen = new Screen(GraphicsDevice, 1280, 720);
+        Screen = new Screen(GraphicsDevice, Window, 1280, 720);
         MainCamera = new Camera(Screen);
+        Input = new InputSystem();
+
+        Input.Keyboard.OnKeyPressed(Keys.Escape).Subscribe(_ => Exit()).AddTo(ref _bag);
+        Input.Mouse.OnLeftButtonPressed().Subscribe(_ =>
+        {   
+            var screenPos = Input.Mouse.GetScreenPosition(Screen);
+            var worldPos = Input.Mouse.GetWorldPosition(Screen, MainCamera);
+            Debug.WriteLine("Screen Pos: {0}\nWorld Pos: {1}", screenPos, worldPos);
+        }).AddTo(ref _bag);
+        player.Initialize(Input);
     }
 
     protected override void LoadContent()
@@ -37,18 +56,7 @@ public class Game1 : Game
 
     protected override void Update(GameTime gameTime)
     {
-        MyKeyboard kb = MyKeyboard.Instance;
-        kb.Update(gameTime);
-        MyMouse mouse = MyMouse.Instance;
-        mouse.Update(gameTime);
-
-        if (kb.IsKeyPressed(Keys.Escape))
-        {
-            Exit();
-        }
-        
         player.Update(gameTime);
-
         base.Update(gameTime);
     }
 
@@ -68,5 +76,16 @@ public class Game1 : Game
 
         Screen.Present(Sprites);
         base.Draw(gameTime);
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            _bag.Dispose();
+            Input.Dispose();
+        }
+
+        base.Dispose(disposing);
     }
 }
