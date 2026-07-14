@@ -67,7 +67,7 @@ public sealed class MyMouse
         {
             MouseButton.Left => (_current.LeftButton, _last.LeftButton),
             MouseButton.Right => (_current.RightButton, _last.RightButton),
-            MouseButton.Middle => (_current.MiddleButton, _current.MiddleButton),
+            MouseButton.Middle => (_current.MiddleButton, _last.MiddleButton),
             _ => throw new ArgumentOutOfRangeException(nameof(button)),
         };
     }

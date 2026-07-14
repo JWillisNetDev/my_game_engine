@@ -5,7 +5,7 @@ namespace test_game.Graphics;
 public class SpriteAtlas : Sprite
 {
     public int Index { get; private set; }
-    private readonly Rectangle[] _slices = [];
+    private readonly Rectangle[] _slices;
     public int SliceCount => _slices.Length;
 
     public SpriteAtlas(Texture2D texture, Rectangle[] slices) : base(texture)

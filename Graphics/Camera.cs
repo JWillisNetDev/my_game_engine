@@ -8,7 +8,7 @@ public class Camera
     private const float MaxZ = 2048f;
     private readonly Screen _screen;
     public Vector2 Position { get; set; }
-    public float FieldOfView { get; set; } = MathHelper.PiOver2;
+    public float FieldOfView { get; } = MathHelper.PiOver2;
     public float Z { get; set; }
     public float BaseZ { get; }
     

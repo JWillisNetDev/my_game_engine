@@ -21,7 +21,7 @@ public abstract class Entity
 
     public virtual void Update(GameTime gameTime)
     {
-        AnimationController.Update(gameTime);
+        AnimationController?.Update(gameTime);
     }
 
     public virtual void Draw(Sprites sprites)
