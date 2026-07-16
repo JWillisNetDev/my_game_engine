@@ -1,5 +1,7 @@
 using System;
 
+using Microsoft.Xna.Framework.Media;
+
 namespace test_game.Graphics;
 
 public sealed class Sprites : IDisposable
@@ -52,11 +54,11 @@ public sealed class Sprites : IDisposable
         _started = false;
     }
 
-    public void Draw(Sprite sprite)
+    public void Draw(Sprite sprite, Vector2 translate = default)
     {
         Draw(
             sprite.Texture,
-            sprite.Position,
+            sprite.Position + translate,
             sprite.GetSourceRectangle(),
             sprite.Color,
             sprite.Rotation,

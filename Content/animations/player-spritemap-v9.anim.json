@@ -14,6 +14,11 @@
             "frames": "24-31",
             "fps": 5,
             "loop": true
+        },
+        "attack": {
+            "frames": "2-5",
+            "fps": 5,
+            "loop": false
         }
     }
 }

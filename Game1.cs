@@ -17,9 +17,10 @@ public class Game1 : Game
     protected Screen Screen { get; private set; }
     protected Camera MainCamera { get; private set; }
     protected InputSystem Input { get; private set; }
+    protected DisposableBag Bag;
 
-    private DisposableBag _bag;
     PlayerCharacterEntity player = new();
+
     public Game1()
     {
         _graphics = new GraphicsDeviceManager(this);
@@ -39,13 +40,13 @@ public class Game1 : Game
         MainCamera = new Camera(Screen);
         Input = new InputSystem();
 
-        Input.Keyboard.OnKeyPressed(Keys.Escape).Subscribe(_ => Exit()).AddTo(ref _bag);
+        Input.Keyboard.OnKeyPressed(Keys.Escape).Subscribe(_ => Exit()).AddTo(ref Bag);
         Input.Mouse.OnLeftButtonPressed().Subscribe(_ =>
         {   
             var screenPos = Input.Mouse.GetScreenPosition(Screen);
             var worldPos = Input.Mouse.GetWorldPosition(Screen, MainCamera);
             Debug.WriteLine("Screen Pos: {0}\nWorld Pos: {1}", screenPos, worldPos);
-        }).AddTo(ref _bag);
+        }).AddTo(ref Bag);
         player.Initialize(Input);
     }
 
@@ -56,8 +57,8 @@ public class Game1 : Game
 
     protected override void Update(GameTime gameTime)
     {
-        player.Update(gameTime);
         base.Update(gameTime);
+        player.Update(gameTime, Input);
     }
 
     protected override void Draw(GameTime gameTime)
@@ -82,7 +83,7 @@ public class Game1 : Game
     {
         if (disposing)
         {
-            _bag.Dispose();
+            Bag.Dispose();
             Input.Dispose();
         }
 
